@@ -20,9 +20,21 @@ from qiskit_machine_learning.algorithms import VQC
 # ============================================================
 
 app = Flask(__name__)
-CORS(app)
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://quantum-ml-sih-frontend.vercel.app"
+            ]
+        }
+    }
+)
 
-MODEL_FILE = "breast_cancer_models.pkl"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_FILE = BASE_DIR / "breast_cancer_models.pkl"
 
 
 # ============================================================
@@ -1001,5 +1013,5 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5000,
-        debug=True
+        debug=False
     )
